@@ -1,0 +1,110 @@
+export const ROLE_KEYS = [
+  "OWNER",
+  "ADMIN",
+  "MANAGER",
+  "SALES",
+  "WAREHOUSE",
+  "ACCOUNTANT",
+  "VIEWER",
+] as const;
+
+export type RoleKey = (typeof ROLE_KEYS)[number];
+
+export const PERMISSION_KEYS = [
+  "branches.cross_access",
+  "permissions.delegate",
+  "users.manage",
+  "security.manage",
+  "storefront.checkout",
+  "storefront.track",
+  "catalog.public_read",
+  "inventory.public_read",
+  "catalog.read",
+  "catalog.manage",
+  "orders.read",
+  "orders.manage",
+  "orders.confirm",
+  "orders.cancel",
+  "orders.prepare",
+  "orders.customer.read",
+  "customers.read",
+  "customers.manage",
+  "inventory.read",
+  "inventory.adjust",
+  "inventory.transfer",
+  "shipping.manage",
+  "finance.read",
+  "finance.manage",
+  "marketing.manage",
+  "export.create",
+  "audit.read",
+  "audit.finance.read",
+] as const;
+
+export type PermissionKey = (typeof PERMISSION_KEYS)[number];
+
+const allPermissions: readonly PermissionKey[] = PERMISSION_KEYS;
+
+export const ROLE_PERMISSIONS: Readonly<
+  Record<RoleKey, readonly PermissionKey[]>
+> = {
+  OWNER: allPermissions,
+  ADMIN: PERMISSION_KEYS.filter((key) => key !== "branches.cross_access"),
+  MANAGER: [
+    "catalog.read",
+    "catalog.manage",
+    "orders.read",
+    "orders.manage",
+    "orders.confirm",
+    "orders.cancel",
+    "orders.prepare",
+    "orders.customer.read",
+    "customers.read",
+    "customers.manage",
+    "inventory.read",
+    "inventory.adjust",
+    "inventory.transfer",
+    "shipping.manage",
+    "finance.read",
+    "marketing.manage",
+    "export.create",
+    "audit.read",
+  ],
+  SALES: [
+    "catalog.read",
+    "orders.read",
+    "orders.manage",
+    "orders.confirm",
+    "orders.prepare",
+    "orders.customer.read",
+    "customers.read",
+    "customers.manage",
+    "shipping.manage",
+    "marketing.manage",
+  ],
+  WAREHOUSE: [
+    "catalog.read",
+    "orders.read",
+    "orders.prepare",
+    "inventory.read",
+    "inventory.transfer",
+    "shipping.manage",
+  ],
+  ACCOUNTANT: [
+    "catalog.read",
+    "orders.read",
+    "customers.read",
+    "inventory.read",
+    "finance.read",
+    "finance.manage",
+    "export.create",
+    "audit.finance.read",
+  ],
+  VIEWER: [
+    "catalog.read",
+    "orders.read",
+    "customers.read",
+    "inventory.read",
+    "finance.read",
+  ],
+};
